@@ -12,7 +12,10 @@ Python 3.10+ : `python build.py` crée energy.sqlite, reporting.csv, query.pq, m
 CAPEX 2 996 444 EUR ; OPEX annuel après 1 055 828,455 EUR ; économies énergétiques valorisées 384 727,92 EUR/an ; émissions de référence 827,489867 tCO2e/an, après 547,279344 et écart 280,210523 ; retour simple 7,7885 ans.
 
 ## Hypothèses et limites
-Économie = (kWh référence - kWh projet) × prix constant ; CO2e = kWh × facteur / 1000. Facteurs gaz 0,227, électricité 0,055 kgCO2e/kWh illustratifs, non certifiés. Voir https://base-empreinte.ademe.fr/. Pas de correction climatique ni carbone des travaux. VAN = somme des économies énergétiques annuelles actualisées moins CAPEX initial ; pas de fiscalité, subventions, variation des charges de maintenance, inflation ou valeur résiduelle. Les opérations sont supposées indépendantes. Le tri sous budget est une heuristique et non une optimisation globale. Pas de calendrier pluriannuel de travaux dans cette version : l'horizon est un horizon financier. Les montants ne sont pas des recommandations d'investissement réelles.
+Économie = (kWh référence - kWh projet) × prix constant ; CO2e = kWh × facteur / 1000. Facteurs gaz 0,227, électricité 0,055 kgCO2e/kWh illustratifs, non certifiés. Voir https://base-empreinte.ademe.fr/. Pas de correction climatique ni carbone des travaux. VAN = somme des économies énergétiques annuelles actualisées moins CAPEX initial ; pas de fiscalité, subventions, variation des charges de maintenance, inflation ou valeur résiduelle. Les opérations sont supposées indépendantes. Le tri sous budget est une heuristique et non une optimisation globale. Le module de suivi ajoute un calendrier d'échéances fictif 2026–2028 ; l'horizon du simulateur reste financier. Les montants ne sont pas des recommandations d'investissement réelles.
 
 ## Vérification
 Les 36 lignes et les formules OPEX, économie et carbone ont été comparées à l'instantané web sans écart. Tests Python, rendu navigateur et Power BI Desktop non exécutés ici. Collecte publique API facultative non testée.
+
+## Performance avancée et plan d'action
+Voir [PERFORMANCE.md](PERFORMANCE.md) : suivi pluriannuel CAPEX, avancement, retards et réalisation budgétaire.
