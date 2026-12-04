@@ -1,5 +1,3 @@
-# Capex Carbon — Investissement et décarbonation
+# Capex Carbon Investment
 
-36 opérations fictives : investissement, économies, retour simple et émissions évitées.
-
-Projet de portfolio assisté par IA. Données fictives, aucune donnée employeur. Facteurs d’émission illustratifs à remplacer par des facteurs documentés avant usage réel.
+Pilotage des investissements et de la décarbonation. Cas d'étude fictif, projet personnel assisté par IA. Ouvrir index.html dans un navigateur.
