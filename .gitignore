@@ -1,0 +1,5 @@
+__pycache__/
+*.sqlite
+reporting.csv
+.pbi/
+!data/reporting.csv

@@ -1,0 +1,2 @@
+# Power BI Desktop — CAPEX et carbone
+Exécuter python build.py (Python 3.10+). Le script génère energy.sqlite, reporting.csv, query.pq, measures.dax et powerbi/Portfolio.pbip. Configurer un DSN SQLite ODBC 64 bits EnergyPortfolio02. Ouvrir powerbi/Portfolio.pbip et actualiser les données. Alternative : importer data/reporting.csv, recréer les mesures DAX, les visuels CAPEX, économies, carbone évité, retour simple et filtres site/action. Les sources ne sont pas validées dans Power BI Desktop. Aucun PBIX testé.
