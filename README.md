@@ -1,9 +1,11 @@
 # Capex Carbon Investment | Christa
 
+**[▶ Ouvrir l’application interactive en ligne](https://christa-mboumba.github.io/capex-carbon-investment/)**
+
 Projet de portfolio assisté par IA : 36 opérations fictives de rénovation énergétique, six familles de travaux. Aucun fichier employeur.
 
 ## Application
-Ouvrir index.html dans un navigateur moderne. Filtres site, action, énergie ; indicateurs financiers et carbone ; sélection d'opérations sous enveloppe CAPEX, tri par retour simple, VAN, émissions évitées ou CAPEX par tonne annuelle. Export CSV. GitHub Pages à activer (main / root).
+Ouvrir index.html dans un navigateur moderne. Filtres site, action, énergie ; indicateurs financiers et carbone ; sélection d'opérations sous enveloppe CAPEX, tri par retour simple, VAN, émissions évitées ou CAPEX par tonne annuelle. Export CSV. Application publiée sur GitHub Pages.
 
 ## Pipeline
 Python 3.10+ : `python build.py` crée energy.sqlite, reporting.csv, query.pq, measures.dax et régénère powerbi/Portfolio.pbip. SQL : schema.sql, analyse.sql. Instantané de reporting fourni dans data/reporting.csv. Voir POWERBI.md et IA.md.
