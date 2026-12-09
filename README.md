@@ -1,23 +1,34 @@
-# Capex Carbon Investment | Christa
+# Energy Investment — Pilotage des investissements énergétiques
 
-**[▶ Ouvrir l’application interactive en ligne](https://christa-mboumba.github.io/capex-carbon-investment/)**
+**Christa Mboumba Kondo · Performance énergétique et décarbonation des bâtiments**
 
-Projet de portfolio assisté par IA : 36 opérations fictives de rénovation énergétique, six familles de travaux. Aucun fichier employeur.
+[Ouvrir l'application](https://christa-mboumba.github.io/capex-carbon-investment/)
 
-## Application
-Ouvrir index.html dans un navigateur moderne. Filtres site, action, énergie ; indicateurs financiers et carbone ; sélection d'opérations sous enveloppe CAPEX, tri par retour simple, VAN, émissions évitées ou CAPEX par tonne annuelle. Export CSV. Application publiée sur GitHub Pages.
+Outil indépendant d'aide à la décision pour élaborer un plan pluriannuel d'investissement (PPI), comparer des projets de travaux et documenter les économies observées après réalisation.
 
-## Pipeline
-Python 3.10+ : `python build.py` crée energy.sqlite, reporting.csv, query.pq, measures.dax et régénère powerbi/Portfolio.pbip. SQL : schema.sql, analyse.sql. Instantané de reporting fourni dans data/reporting.csv. Voir POWERBI.md et IA.md.
+## Parcours
 
-## Résultats de démonstration
-CAPEX 2 996 444 EUR ; OPEX annuel après 1 055 828,455 EUR ; économies énergétiques valorisées 384 727,92 EUR/an ; émissions de référence 827,489867 tCO2e/an, après 547,279344 et écart 280,210523 ; retour simple 7,7885 ans.
+1. Créer un projet (site, année, CAPEX, aides, statut, horizon et hypothèses).
+2. Saisir les consommations prévisionnelles par vecteur, tarifs, facteurs d'émission et sources.
+3. Définir les enveloppes annuelles ; classer les projets par VAN, retour simple, énergie ou carbone.
+4. Suivre les dépenses et l'avancement.
+5. Documenter les résultats de mesure et vérification après travaux : option IPMVP, périmètre, périodes, sources, ajustements signés, méthodes, incertitude et responsable.
+6. Exporter le rapport PDF via impression, un fichier Excel à six feuilles ou une sauvegarde JSON.
 
-## Hypothèses et limites
-Économie = (kWh référence - kWh projet) × prix constant ; CO2e = kWh × facteur / 1000. Facteurs gaz 0,227, électricité 0,055 kgCO2e/kWh illustratifs, non certifiés. Voir https://base-empreinte.ademe.fr/. Pas de correction climatique ni carbone des travaux. VAN = somme des économies énergétiques annuelles actualisées moins CAPEX initial ; pas de fiscalité, subventions, variation des charges de maintenance, inflation ou valeur résiduelle. Les opérations sont supposées indépendantes. Le tri sous budget est une heuristique et non une optimisation globale. Le module de suivi ajoute un calendrier d'échéances fictif 2026–2028 ; l'horizon du simulateur reste financier. Les montants ne sont pas des recommandations d'investissement réelles.
+## Calculs et limites
 
-## Vérification
-Les 36 lignes et les formules OPEX, économie et carbone ont été comparées à l'instantané web sans écart. Tests Python, rendu navigateur et Power BI Desktop non exécutés ici. Collecte publique API facultative non testée.
+- CAPEX net = CAPEX brut − aides. Flux annuel = économie énergétique à tarif de référence (avec évolution annuelle déclarée) + économie nette de maintenance.
+- VAN = flux nets actualisés moins investissement net. TRI uniquement pour un investissement initial positif et des flux annuels non négatifs, dans les limites numériques de recherche. Retour simple = investissement net / gain année 1 ; retour actualisé = première récupération dans l'horizon. ROI cumulé non actualisé.
+- Carbone prévisionnel = différence annuelle par vecteur multipliée par le facteur renseigné. Coût par tonne = CAPEX net / tonnes évitées sur l'horizon, hypothèse de gains constants. Hors émissions incorporées des travaux.
+- Sélection sous budget indicative, gloutonne et non optimisée. Éviter les doubles comptes entre projets dépendants et vérifier les périmètres.
+- Pour M&V, la référence ajustée est la référence plus les ajustements courants et non courants signés. Les économies ajustées sont la référence ajustée moins la consommation mesurée en période de suivi. L'application documente les options A–D mais n'établit pas de modèle de régression et ne certifie pas la conformité IPMVP. Les corrections doivent être justifiées avec un plan de M&V et une validation indépendante adaptée.
+- Données vierges, pas de paramètres tarifaires ou facteurs d'émission fictifs. Hypothèses financières modifiables ; hors fiscalité, financement, valeur résiduelle et risque. Aucun conseil d'investissement.
+- Stockage local uniquement, pas de comptes ou synchronisation. Sauvegarder régulièrement les données JSON.
 
-## Performance avancée et plan d'action
-Voir [PERFORMANCE.md](PERFORMANCE.md) : suivi pluriannuel CAPEX, avancement, retards et réalisation budgétaire.
+Sources de méthode : [EVO – IPMVP Core Concepts](https://www.evo-world.org/en/products-services-mainmenu-en/protocols/ipmvp) ; [ADEME – Base Empreinte](https://base-empreinte.ademe.fr/) pour sélectionner les facteurs d'émission documentés. Les mesures et hypothèses proviennent des factures, audits, compteurs, devis et sources saisies par l'utilisateur.
+
+## Tests
+
+`node --test test-invest.cjs` (calcul financier, références ajustées, validation et format Excel).
+
+Le prototype précédent et son pipeline Python/SQL/Power BI restent archivés à titre d'historique ; les données fictives ne sont pas intégrées dans le nouvel outil.
